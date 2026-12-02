@@ -12,12 +12,19 @@ permissions:
   pages: write
   id-token: write
 
-# Prevent multiple deployments from running at the same time
+# Prevent multiple deployments from running at the same time.
+# cancel-in-progress is false on purpose: cancelling a deployment midway could
+# leave the site half-updated, so a new run waits for the current one to finish.
 concurrency:
   group: pages
   cancel-in-progress: false
 
+# Action versions are pinned to the latest major releases (checked 2026-12-02),
+# which are newer than the examples in the GitHub Pages docs.
 jobs:
+  # A single job is enough because this is a static site with no build step.
+  # If a build job is added later, split it out and add `needs: <build-job-id>`
+  # to this job so it waits for the artifact to be uploaded.
   deploy:
     runs-on: ubuntu-latest
     environment:
