@@ -1,4 +1,4 @@
-// 各モードの時間（秒）
+// Duration of each mode (in seconds)
 const DURATIONS = {
   work: 25 * 60,
   break: 5 * 60,
@@ -22,7 +22,7 @@ const els = {
 
 let mode = "work";
 let remaining = DURATIONS.work;
-let endAt = null; // 終了予定時刻（ミリ秒）。動作中のみ値が入る
+let endAt = null; // Scheduled end time (ms). Only set while running
 let timerId = null;
 let completed = 0;
 
@@ -45,7 +45,7 @@ function render() {
 }
 
 function tick() {
-  // 実時刻から計算するので、タブが裏に回ってもズレにくい
+  // Calculated from the real clock, so it stays accurate even when the tab is in the background
   remaining = Math.max(0, Math.round((endAt - Date.now()) / 1000));
   render();
   if (remaining === 0) finish();
@@ -89,11 +89,11 @@ function finish() {
   if (els.auto.checked) start();
 }
 
-// ---- 通知音（音声ファイル不要。ブラウザで電子音を作る） ----
+// ---- Alert sound (no audio file needed; generated in the browser) ----
 let audioCtx = null;
 
 function unlockAudio() {
-  // ブラウザは「ユーザー操作のあと」でないと音を鳴らせないため、開始ボタンで準備する
+  // Browsers only allow audio after a user interaction, so set it up when Start is clicked
   if (!audioCtx) {
     const Ctx = window.AudioContext || window.webkitAudioContext;
     if (Ctx) audioCtx = new Ctx();
@@ -118,7 +118,7 @@ function playBeep() {
   });
 }
 
-// ---- ブラウザ通知 ----
+// ---- Browser notifications ----
 function requestNotificationPermission() {
   if ("Notification" in window && Notification.permission === "default") {
     Notification.requestPermission();
@@ -131,7 +131,7 @@ function notify(message) {
   }
 }
 
-// ---- ボタンの設定 ----
+// ---- Button event handlers ----
 els.start.addEventListener("click", () => (timerId ? pause() : start()));
 els.reset.addEventListener("click", reset);
 els.work.addEventListener("click", () => setMode("work"));

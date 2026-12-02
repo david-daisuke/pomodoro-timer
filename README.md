@@ -1,27 +1,29 @@
-# ポモドーロタイマー
+# Pomodoro Timer
 
-HTML / CSS / JavaScript だけで作ったシンプルなポモドーロタイマーです。ビルドは不要です。
+A simple Pomodoro timer built with plain HTML, CSS, and JavaScript. No build step required.
 
-## 機能
+**Live demo:** https://david-daisuke.github.io/pomodoro-timer/
 
-- 作業 25分 / 休憩 5分 の切り替え
-- 開始・一時停止・リセット
-- 残り時間をブラウザのタブ（タイトル）にも表示
-- 終了時に通知音とブラウザ通知
-- スマホでも見やすいレスポンシブデザイン
-- 終了後に次のモードへ自動で切り替え（オン/オフ可）
+## Features
 
-## ローカルで動かす
+- Switch between 25-minute work and 5-minute break sessions
+- Start, pause, and reset
+- Remaining time shown in the browser tab title
+- Sound alert and browser notification when a session ends
+- Responsive design that works well on mobile
+- Optional auto-switch to the next session when one ends
 
-`index.html` をブラウザで開くだけで動きます。
+## Running locally
 
-ローカルサーバーで確認する場合（Python が必要）：
+Just open `index.html` in your browser.
+
+To serve it with a local web server instead (requires Python):
 
 ```bash
 python -m http.server 8000
-# → http://localhost:8000 を開く
+# then open http://localhost:8000
 ```
 
-## デプロイ
+## Deployment
 
-`main` ブランチに push すると、GitHub Actions が自動で GitHub Pages に公開します（`.github/workflows/deploy.yml`）。
+Pushing to the `main` branch automatically deploys the site to GitHub Pages via GitHub Actions (`.github/workflows/deploy.yml`).
