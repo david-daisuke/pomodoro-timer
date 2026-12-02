@@ -5,8 +5,8 @@ const DURATIONS = {
 };
 
 const LABELS = {
-  work: { status: "作業の時間です", title: "作業" },
-  break: { status: "休憩しましょう", title: "休憩" },
+  work: { status: "Time to focus", title: "Work" },
+  break: { status: "Take a break", title: "Break" },
 };
 
 const els = {
@@ -35,9 +35,9 @@ function format(sec) {
 function render() {
   const t = format(remaining);
   els.time.textContent = t;
-  document.title = `${t} ${LABELS[mode].title} - ポモドーロタイマー`;
+  document.title = `${t} ${LABELS[mode].title} - Pomodoro Timer`;
   els.status.textContent = LABELS[mode].status;
-  els.start.textContent = timerId ? "一時停止" : "開始";
+  els.start.textContent = timerId ? "Pause" : "Start";
   els.work.classList.toggle("active", mode === "work");
   els.brk.classList.toggle("active", mode === "break");
   document.body.className = `mode-${mode}`;
@@ -83,7 +83,7 @@ function finish() {
   pause();
   if (mode === "work") completed++;
   playBeep();
-  notify(mode === "work" ? "作業終了！休憩しましょう。" : "休憩終了！作業に戻りましょう。");
+  notify(mode === "work" ? "Work session done! Time for a break." : "Break is over! Back to work.");
 
   setMode(mode === "work" ? "break" : "work");
   if (els.auto.checked) start();
@@ -127,7 +127,7 @@ function requestNotificationPermission() {
 
 function notify(message) {
   if ("Notification" in window && Notification.permission === "granted") {
-    new Notification("ポモドーロタイマー", { body: message });
+    new Notification("Pomodoro Timer", { body: message });
   }
 }
 
