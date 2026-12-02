@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>25:00 - ポモドーロタイマー</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="mode-work">
+  <main class="card">
+    <h1 id="heading">ポモドーロタイマー</h1>
+
+    <div class="modes" role="tablist">
+      <button id="btn-work" class="mode-btn active" role="tab">作業 25分</button>
+      <button id="btn-break" class="mode-btn" role="tab">休憩 5分</button>
+    </div>
+
+    <div id="time" class="time" aria-live="polite">25:00</div>
+    <p id="status" class="status">作業の時間です</p>
+
+    <div class="controls">
+      <button id="btn-start" class="primary">開始</button>
+      <button id="btn-reset">リセット</button>
+    </div>
+
+    <label class="option">
+      <input type="checkbox" id="auto-switch" checked>
+      終了したら自動で次のモードへ切り替える
+    </label>
+
+    <p class="count">完了したポモドーロ：<span id="count">0</span></p>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
