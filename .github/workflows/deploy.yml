@@ -1,0 +1,40 @@
+# main ブランチに push されたら、サイトを GitHub Pages に公開するワークフロー
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch: # Actions 画面から手動でも実行できるようにする
+
+# Pages へ公開するために必要な権限
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# 同時に複数のデプロイが走らないようにする
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: リポジトリのファイルを取得
+        uses: actions/checkout@v7
+
+      - name: Pages の設定
+        uses: actions/configure-pages@v6
+
+      - name: 公開するファイルをまとめてアップロード
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: .
+
+      - name: GitHub Pages にデプロイ
+        id: deployment
+        uses: actions/deploy-pages@v5
